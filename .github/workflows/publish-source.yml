@@ -1,0 +1,25 @@
+name: Publish renderer autoreload source
+on:
+  push:
+    paths:
+      - .github/workflows/publish-source.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish complete source and remove staging files
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -q dsh-renderer-autoreload-v1.0.0-upload.zip -d "$RUNNER_TEMP/autoreload"
+          cp -a "$RUNNER_TEMP/autoreload/dsh-renderer-autoreload/." .
+          rm -f dsh-renderer-autoreload-v1.0.0-upload.zip .github/workflows/publish-source.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: publish DSH Renderer AutoReload v1.0.0 source and docs"
+          git push origin HEAD:main
