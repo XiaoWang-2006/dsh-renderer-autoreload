@@ -131,7 +131,8 @@ test('cancelled pending reload does not call reload', (t) => {
   assert.equal(rt.status().state, 'cancelled');
 });
 
-test('version is exposed in marker and package metadata', () => {
-  assert.equal(VERSION, require('../package.json').version);
+test('distribution version and native patch format version are recorded independently', () => {
+  assert.equal(require('../package.json').version, '1.1.0');
+  assert.equal(VERSION, '1.0.0');
   assert.equal(MARKER, '/* dsh-renderer-autoreload:1.0.0 */');
 });

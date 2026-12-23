@@ -1,10 +1,28 @@
 {
   "name": "dsh-renderer-autoreload",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Native Electron main-process renderer auto-recovery for DeepSeek Harness Desktop: reload only the crashed renderer, with bounded backoff, integrity checks, a read-only status panel and safe rollback.",
   "license": "MIT",
   "type": "commonjs",
+  "exports": {
+    ".": "./plugin/index.js",
+    "./client": "./plugin/client.js",
+    "./locale/*.json": "./plugin/locale/*.json",
+    "./icon": "./plugin/icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
   "bin": {
     "dsh-renderer-autoreload": "apply.mjs"
   },
@@ -12,6 +30,7 @@
     "apply.mjs",
     "lib/",
     "plugin/",
+    "cordis.patch.yml",
     "tools/",
     "README.md",
     "SECURITY.md",
@@ -35,6 +54,7 @@
     "windows-desktop"
   ],
   "engines": {
+    "dsh": "^0.3.0-rc.5",
     "node": ">=24"
   },
   "scripts": {

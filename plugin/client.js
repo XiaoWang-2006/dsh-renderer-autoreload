@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/patch',
+  id: 'dsh-renderer-autoreload',
   factory(require) {
     const React = require('react')
     const { useEffect, useState } = React
@@ -7,7 +7,7 @@ window.__ModuleLoader__.load({
     const NS = 'dshPatch'
     const TAB_ID = 'dsh-patch/page'
     const TAB_KIND = 'dsh-patch'
-    const PLUGIN_NAME = '@local/patch'
+    const PLUGIN_NAME = 'dsh-renderer-autoreload'
     const STATUS_URL = '/__dsh-patch/status'
     const TAB_PREFERENCES_URL = '/__custom-plugins-hub/tab-preferences'
     const REFRESH_MS = 2500

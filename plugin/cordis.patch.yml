@@ -1,5 +1,5 @@
 - insert:
-    - id: patch
-      name: '@local/patch'
+    - id: dsh-renderer-autoreload
+      name: dsh-renderer-autoreload
       config:
         pollIntervalMs: 3000

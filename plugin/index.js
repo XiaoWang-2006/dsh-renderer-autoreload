@@ -1,6 +1,6 @@
 import { createStatusReader } from './status.js'
 
-export const name = 'patch'
+export const name = 'dsh-renderer-autoreload'
 export const inject = ['timer', 'webServer']
 
 export const STATUS_ROUTE = '/__dsh-patch/status'

@@ -47,7 +47,7 @@ function makeFixture(t) {
 }
 
 test('host plugin registers only its exact read-only GET endpoint and a timer', async t => {
-  assert.equal(name, 'patch')
+  assert.equal(name, 'dsh-renderer-autoreload')
   assert.deepEqual(inject, ['timer', 'webServer'])
   assert.equal(STATUS_ROUTE, '/__dsh-patch/status')
   const fixture = makeFixture(t)
@@ -90,7 +90,7 @@ test('invalid poll interval uses the default instead of an unbounded timer', () 
 
 test('package metadata and all declared local exports exist', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
-  assert.equal(manifest.name, '@local/patch')
+  assert.equal(manifest.name, 'dsh-renderer-autoreload')
   assert.equal(manifest.type, 'module')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   for (const target of Object.values(manifest.exports)) {
@@ -106,8 +106,8 @@ test('package metadata and all declared local exports exist', () => {
   assert.equal(fs.statSync(path.join(ROOT, manifest.exports['./icon'])).size < 256 * 1024, true)
   assert.equal(fs.readFileSync(path.join(ROOT, manifest.exports['./icon']), 'utf8').includes('<text'), false)
   const patch = fs.readFileSync(path.join(ROOT, manifest.dsh.bundle.patch), 'utf8')
-  assert.match(patch, /id:\s*patch\b/)
-  assert.match(patch, /name:\s*'@local\/patch'/)
+  assert.match(patch, /id:\s*dsh-renderer-autoreload\b/)
+  assert.match(patch, /name:\s*dsh-renderer-autoreload\b/)
 })
 
 test('client bundle registers its localized right-sidebar tab and opener without loading Harness packages', () => {
@@ -116,7 +116,7 @@ test('client bundle registers its localized right-sidebar tab and opener without
   let definition = null
   const sandbox = { window: { __ModuleLoader__: { load(value) { definition = value } } }, console }
   vm.runInNewContext(source, sandbox, { filename: 'client.js' })
-  assert.equal(definition.id, '@local/patch')
+  assert.equal(definition.id, 'dsh-renderer-autoreload')
   class Component { constructor(props) { this.props = props; this.state = {} } }
   const fakeReact = {
     Component,
