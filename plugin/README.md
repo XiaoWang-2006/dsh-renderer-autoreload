@@ -2,7 +2,7 @@
 
 **DSH Renderer 补丁**是原生 renderer 自动恢复补丁的只读状态面板。界面完整名称为 **DSH Renderer 补丁**（英文 **DSH Renderer Patch**），右侧栏标签使用紧凑名称 **Renderer 补丁**（英文 **Renderer Patch**），DSH 包名为 `dsh-renderer-autoreload`。公开仓库根目录就是可安装 bundle，本目录保存面板的 Host/Client 实现与测试。
 
-在 DSH 的 **插件 → 添加插件**粘贴 `https://github.com/XiaoWang-2006/dsh-renderer-autoreload` 即可安装；也可以离线选择仓库根目录。安装面板不会自动安装原生守护，请先按[主说明](../README.md#安装)运行 `node apply.mjs install` 并重启一次 DSH。
+在 DSH 的 **插件 → 添加插件**粘贴 `https://github.com/XiaoWang-2006/dsh-renderer-autoreload` 即可安装；该方式已在全新的隔离 profile 中用真实 DSH `0.3.0-rc.5` 插件管理器实际拉取并安装 `1.1.0`，bundle 清单与 Host 入口验证通过。也可以离线选择仓库根目录。安装面板不会自动安装原生守护，请先按[主说明](../README.md#安装)运行 `node apply.mjs install` 并重启一次 DSH。
 
 ## 它做什么
 

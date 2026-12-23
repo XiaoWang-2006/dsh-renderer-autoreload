@@ -93,12 +93,14 @@ flowchart LR
 | DSH Desktop | **`0.3.0-rc.5`** 已实测安装并捕获真实 renderer 崩溃后恢复 |
 | 可补丁原版指纹 | `lib/main.js` SHA-256 `70bd4320625b0237c1842e571d10aedfa1cd174e07c5a97555c345916e5ba5ab` |
 | Node.js（CLI/测试） | **24.x**，实测 `v24.13.0`；运行时零 npm 依赖 |
-| 状态面板 | 作为 DSH `^0.3.0-rc.5` 插件加载，Windows 实测；仓库根包支持 DSH 自带管理器从 GitHub URL 安装 |
+| 状态面板 | Windows 实测；已用 DSH `0.3.0-rc.5` 自带插件管理器在**全新隔离 profile 从 GitHub URL 实际拉取并安装 `1.1.0`**，bundle 清单、Host 入口与 Client 导出验证通过 |
 
 > [!NOTE]
 > 兼容的是**主程序特定构建**，不是“所有 rc.5 安装”这一模糊范围。DSH 升级、重装或切到其他语言包后，`main.js` 可能变化，`doctor` / `install` 会报告不支持并拒绝覆盖。请等待明确适配。
 
 本仓库发布前的实测结果：`doctor` 校验 **21,463** 个归档条目全部通过；当前主进程加载原生守护；实际 renderer 崩溃后约半秒内自动回到就绪状态，右侧栏面板显示“已恢复，继续守护”。
+
+**GitHub URL 安装独立复验：** 使用真实 DSH Desktop `0.3.0-rc.5` 自带的 `dsh plugin --profile smoke-renderer add https://github.com/XiaoWang-2006/dsh-renderer-autoreload`，在没有历史插件、没有本地源码的空隔离 profile 中完成下载安装。pnpm 报告 `+ dsh-renderer-autoreload 1.1.0`；profile 的 `dsh.profile.bundles` 自动加入 `dsh-renderer-autoreload`，依赖记录为 `github:XiaoWang-2006/dsh-renderer-autoreload`，安装目录包含根 `package.json`、`cordis.patch.yml`、`plugin/index.js` 与 `plugin/client.js`，Host 入口成功导入且包版本为 `1.1.0`。验证只使用临时隔离目录，没有改动你正在使用的 DSH profile。
 
 ## 安装
 
@@ -148,6 +150,8 @@ node apply.mjs rollback --app-dir "E:\Apps\DeepSeek Harness"
 3. 启用 **DSH Renderer Patch / DSH Renderer 补丁**。右侧栏会出现 **Renderer 补丁 / Renderer Patch** 标签，并在页面加载后打开一次。
 4. 离线或本地开发也可以选择本地目录：指向**仓库根目录**（与 URL 安装相同），或指向 [`plugin/`](plugin/README.md) 实现目录。推荐用根目录或上面的 URL，和公开安装路径完全一致。
 5. 面板只读：停用或卸载它**不会**撤销已写入的原生补丁。要移除原生守护，请执行下一节的回滚。
+
+> 上面的 GitHub URL 安装方式已独立复验：在全新的隔离 profile 中由真实 DSH 插件管理器拉取 `v1.1.0`，自动加入 bundle 与依赖列表，并成功导入 Host 入口。首次安装仍需要网络；若你的网络无法访问 GitHub，请使用第 4 步的本地目录方式。
 
 状态含义：
 
@@ -243,7 +247,7 @@ node --test plugin/test/*.test.mjs
 
 ## English overview
 
-**DSH Renderer AutoReload** is a local-first recovery tool for DeepSeek Harness Desktop on Windows. Without it, a crashed renderer reaches DSH's fatal-error dialog (“DeepSeek Harness cannot be used”) and needs manual recovery. With the native guard active, the main process handles `render-process-gone`, reloads **only the crashed renderer**, and brings the page back before that dialog has a chance to appear. Exponential backoff (300 ms → 5 s) and a cap of six reloads per 60 seconds bound the automation. The repository root is also a DSH plugin bundle: paste `https://github.com/XiaoWang-2006/dsh-renderer-autoreload` in **Plugins → Add plugin** to install the bilingual, read-only sidebar status panel; install the native guard first and restart DSH once.
+**DSH Renderer AutoReload** is a local-first recovery tool for DeepSeek Harness Desktop on Windows. Without it, a crashed renderer reaches DSH's fatal-error dialog (“DeepSeek Harness cannot be used”) and needs manual recovery. With the native guard active, the main process handles `render-process-gone`, reloads **only the crashed renderer**, and brings the page back before that dialog has a chance to appear. Exponential backoff (300 ms → 5 s) and a cap of six reloads per 60 seconds bound the automation. The repository root is also a DSH plugin bundle: paste `https://github.com/XiaoWang-2006/dsh-renderer-autoreload` in **Plugins → Add plugin** to install the bilingual, read-only sidebar status panel; install the native guard first and restart DSH once. URL installation of v1.1.0 was verified in a fresh isolated profile with the real DSH 0.3.0-rc.5 plugin manager.
 
 The installer refuses unknown builds, backs up the exact original `lib/main.js`, patches only a SHA-256-whitelisted DSH Desktop `0.3.0-rc.5` archive, verifies the written payload, and provides a hash-checked rollback. It does not call a model, use the network, restart the whole app, synthesize input, or repair hardware/driver faults. Verified on Windows DSH Desktop `0.3.0-rc.5` with Node.js `24.13.0`; 21 automated tests pass. Start with `node apply.mjs doctor`, then read [Security & safety](SECURITY.md) before installing. Other DSH builds and platforms are not yet supported.
 
