@@ -1,0 +1,5 @@
+- insert:
+    - id: patch
+      name: '@local/patch'
+      config:
+        pollIntervalMs: 3000

@@ -1,0 +1,27 @@
+# Dependencies and package-manager output
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Local credentials and configuration
+.env
+.env.*
+config.json
+
+# Runtime and diagnostic output
+*.log
+*.tmp
+test-output/
+coverage/
+
+# Never commit real Electron archives or extracted application code
+*.asar
+*.asar.unpacked/
+main.original.js
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
